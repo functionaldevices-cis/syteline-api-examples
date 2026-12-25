@@ -47,8 +47,9 @@ public class SytelineAPI
     {
 
         // CHECK TO SEE IF WE NEED A NEW TOKEN
+        // (WE FETCH A FRESH TOKEN IF WE DON'T HAVE ONE, DON'T KNOW ITS EXPIRATION, OR IT EXPIRES WITHIN THE NEXT 10 MINUTES)
 
-        if ((this.AccessTokenDetails.Token == "") || ((this.AccessTokenDetails.Expiration != null && this.AccessTokenDetails.Expiration >= DateTime.Now.AddMinutes(10))))
+        if ((this.AccessTokenDetails.Token == "") || (this.AccessTokenDetails.Expiration == null) || (this.AccessTokenDetails.Expiration <= DateTime.Now.AddMinutes(10)))
         {
 
             // TRY TO GET THE TOKEN
